@@ -15,7 +15,7 @@ const posts = (await getCollection("posts"))
             {posts.map((post) => (
                     <li>
                         <a
-                                href={`/posts/${post.slug}/`}
+                                href={`/posts/${post.id}/`}
                                 class="text-lg underline hover:no-underline"
                         >
                             {post.data.title}

@@ -1,6 +1,6 @@
 ---
 import MDXLayout from "@layouts/MDXLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import { mdxComponents } from "@components/mdx";
 
 export async function getStaticPaths() {
@@ -9,13 +9,13 @@ export async function getStaticPaths() {
     return posts
         .filter((post) => !post.data.draft)
         .map((post) => ({
-            params: { slug: post.slug },
+            params: { slug: post.id },
             props: { post },
         }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <MDXLayout
