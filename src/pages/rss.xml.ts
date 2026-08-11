@@ -16,7 +16,7 @@ export async function GET() {
             title: post.data.title,
             description: post.data.description,
             pubDate: post.data.date,
-            link: `/posts/${post.slug}/`,
+            link: `/posts/${post.id}/`,
         })),
     });
 }
